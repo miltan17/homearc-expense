@@ -13,7 +13,20 @@ return new class extends Migration
     {
         Schema::create('phases', function (Blueprint $table) {
             $table->id();
+
+            $table->string('name',100)->unique();
+
+            $table->string('code',20)->unique();
+
+            $table->integer('sequence');
+
+            $table->text('description')->nullable();
+
+            $table->boolean('is_active')->default(true);
+
             $table->timestamps();
+
+            $table->softDeletes();
         });
     }
 
